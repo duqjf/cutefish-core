@@ -39,3 +39,10 @@ target_link_libraries(clipboard-test PRIVATE cutefish-clipboard-backend PkgConfi
 target_link_options(clipboard-test PRIVATE -Wl,--wrap=wl_display_connect)
 add_test(NAME clipboard COMMAND clipboard-test)
 set_tests_properties(clipboard PROPERTIES TIMEOUT 15)
+pkg_check_modules(TestGlib REQUIRED IMPORTED_TARGET glib-2.0)
+add_executable(gtk-settings-test gtk_settings_test.cpp ${SERVICES_DIR}/appearance/gtksettings.cpp
+               ${SERVICES_DIR}/log.cpp ${SERVICES_DIR}/../common/gsettings_keyfile.cpp)
+target_include_directories(gtk-settings-test PRIVATE ${SERVICES_DIR} ${SERVICES_DIR}/..)
+target_compile_definitions(gtk-settings-test PRIVATE CUTEFISH_GTK_CSS_DIR="${SERVICES_DIR}/appearance/gtk")
+target_link_libraries(gtk-settings-test PRIVATE Cutefish::Toolkit PkgConfig::TestGlib GTest::gtest_main)
+add_test(NAME gtk-settings COMMAND gtk-settings-test)

@@ -19,3 +19,12 @@ add_executable(coredump-test coredump_test.cpp ${SERVICES_DIR}/crash/coredump.cp
 target_include_directories(coredump-test PRIVATE ${SERVICES_DIR}/crash)
 target_link_libraries(coredump-test PRIVATE Cutefish::Toolkit GTest::gtest_main)
 add_test(NAME coredump COMMAND coredump-test)
+
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(TestGlib REQUIRED IMPORTED_TARGET glib-2.0)
+add_executable(gtk-settings-test gtk_settings_test.cpp ${SERVICES_DIR}/appearance/gtksettings.cpp
+               ${SERVICES_DIR}/log.cpp ${SERVICES_DIR}/../common/gsettings_keyfile.cpp)
+target_include_directories(gtk-settings-test PRIVATE ${SERVICES_DIR} ${SERVICES_DIR}/..)
+target_compile_definitions(gtk-settings-test PRIVATE CUTEFISH_GTK_CSS_DIR="${SERVICES_DIR}/appearance/gtk")
+target_link_libraries(gtk-settings-test PRIVATE Cutefish::Toolkit PkgConfig::TestGlib GTest::gtest_main)
+add_test(NAME gtk-settings COMMAND gtk-settings-test)
